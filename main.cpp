@@ -1,6 +1,4 @@
-#include <iostream>
-
-using namespace std;
+#include "PetDayCare.h"
 
 int main()
 {
