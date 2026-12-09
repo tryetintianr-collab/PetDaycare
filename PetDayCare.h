@@ -4,28 +4,32 @@
 #include <iostream>
 
 using namespace std;
-//parent
-struct Elm_Hewan;
-typedef Elm_Hewan *Adr_Hewan;
 
-struct Infotype_Cage{
-    String Nama;
-    int Kapasitas;
-    int Max_Kapasitas;
-    string Jenis;
+//parent
+struct infotypeCage{
+    int idCage
+    string nama;
+    int kapasitas;
+    int maxKapasitas;
+    string jenis;
 };
 
-struct Elm_Cage;
-typedef Elm_Cage *Adr_Cage;
+typedef elmCage *adrCage;
 
-struct Elm_Cage{
-    Infotype_Cage info;
-    Adr_Cage next;
-    Adr_Hewan nextHewan;
+struct elmCage{
+    infotypeCage info;
+    adrCage next;
+    adrHewan nextHewan;
+};
+
+struct listCage{
+    adrCage first;
+    adrHewan hewan;
 };
 
 //child
 typedef infotype infotypeHewan{
+    int idHewan;
     string nama;
     int umur;
     string pemilik;
@@ -33,11 +37,22 @@ typedef infotype infotypeHewan{
     string jenis_hewan;
 }
 
-typedef struct elm_hewan *adr_hewan;
+typedef elmHewan *adrHewan;
 
-struct elm_hewan{
+struct elmHewan{
     infotypeHewan info;
-    adr_hewan next;
+    adrHewan next;
 };
+
+struct listHewan{
+    adrHewan first;
+};
+
+//function parent
+void createNewCageList(listCage &C);
+adrCage addNewCage(infotypeCage info);
+void insertNewCage(listCage &C, adrCage p);
+adrCage findCage (listCage C, string id);
+void deleteCage (listCage &C, string id);
 
 #endif // PETDAYCARE_H_INCLUDED
