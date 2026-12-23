@@ -1,0 +1,11 @@
+# depslib dependency file v1.0
+1796796467 source:c:\tubes_std\petdaycare\petdaycare\main.cpp
+	<iostream>
+	"PetDayCare.h"
+
+1798039337 c:\tubes_std\petdaycare\petdaycare\petdaycare.h
+	<iostream>
+
+1798039366 source:c:\tubes_std\petdaycare\petdaycare\petdaycare.cpp
+	"PetDayCare.h"
+

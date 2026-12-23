@@ -45,8 +45,12 @@ struct List_Cage{
 
 //function parent
 void createList(List_Cage &L);
-Adr_Cage createParent(int idCage, string nama, int max_kapasitas, string jenis);
-void insertParent(List_Cage &L, Adr_Cage P);
+Adr_Cage createParent(infotype_Cage x);
+void insertFirstParent(List_Cage &L, Adr_Cage P);
+void insertLastParent(List_Cage &L, Adr_Cage P);
+void deleteFirstParent(List_Cage &L, Adr_Cage &P);
+void deleteLastParent(List_Cage &L, Adr_Cage &P);
+void deleteAfterParent(Adr_Cage Prec, Adr_Cage &P);
 bool deleteParent(List_Cage *L, int idCage);
 Adr_Cage findParent(List_Cage L, int idCage);
 string jenisCage(string jenisHewan);
