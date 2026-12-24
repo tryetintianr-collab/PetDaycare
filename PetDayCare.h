@@ -6,20 +6,20 @@
 using namespace std;
 
 //child
-struct Infotype_Hewan{
-    int idHewan;
-    string nama;
+struct pet{
+    int idPet;
+    string namaPet;
     int umur;
     string pemilik;
-    int sisa_hari;
-    string jenis_hewan;
+    int sisaHari;
+    string jenisHewan;
 };
 
-typedef struct Elm_Hewan *Adr_Hewan;
+typedef struct elmPet *adrPet;
 
-struct Elm_Hewan{
-    Infotype_Hewan info;
-    Adr_Hewan next;
+struct elmPet{
+    pet info;
+    adrPet next;
 };
 
 //parent
@@ -36,7 +36,7 @@ typedef struct Elm_Cage *Adr_Cage;
 struct Elm_Cage{
     infotype_Cage info;
     Adr_Cage next;
-    Adr_Hewan nextHewan;
+    adrPet nextHewan;
 };
 
 struct List_Cage{
@@ -54,19 +54,25 @@ void deleteAfterParent(Adr_Cage Prec, Adr_Cage &P);
 bool deleteParent(List_Cage *L, int idCage);
 Adr_Cage findParent(List_Cage L, int idCage);
 string jenisCage(string jenisHewan);
-Adr_Cage findParentByJenis(List_Cage L, string jenis);
+
+//findParentByJenis
+Adr_Cage findAvailCage(List_Cage L, string jenis); //nyari ada cage buat pet atau ga
+
 int sisaTempat(Adr_Cage P);
 void printInfoParent(Adr_Cage P);
 void printParent(List_Cage L);
 
-//Function Child
-Adr_Hewan creatChild(Infotype_Hewan X);
-bool insertChild(Adr_Cage P, Adr_Hewan C);
-bool deleteChild(Adr_Cage P, int idHewan);
-Adr_Hewan findChild(Adr_Cage P, int idHewan);
-void printInfoChild(Adr_Hewan C);
-void printChild(Adr_Cage P);
+//Function PET (Child)
+adrPet addPet(pet X);
+void insertPet(Adr_Cage C, adrPet P);
+void removePet(Adr_Cage C, int idPet);
+adrPet findPet(Adr_Cage C, int idPet);
+void printInfoPet(adrPet P);
+void printPet(List_Cage L);
+void findPetByName(List_Cage L, string namaPet);
+string petToCage(string jenisHewan);
 
+// buat beduaaa
 void printAll(List_Cage L);
 int printByPemilik(List_Cage L, string pemilik);
 void lewatHari(List_Cage &L);
