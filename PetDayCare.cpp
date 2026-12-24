@@ -1,12 +1,12 @@
 #include "PetDayCare.h"
 
 //function parent
-void createList(List_Cage &L){
+void createList(listCage &L){
     L.first = nullptr;
 }
 
-Adr_Cage createParent(infotype_Cage x){
-    Adr_Cage P = new Elm_Cage;
+adrCage createParent(cage x){
+    adrCage P = new elmCage;
     P->info = x;
     P->next = nullptr;
     P->nextHewan = nullptr;
@@ -14,34 +14,34 @@ Adr_Cage createParent(infotype_Cage x){
     return P;
 }
 
-void insertFirstParent(List_Cage &L, Adr_Cage P){
+void insertFirstParent(listCage &L, adrCage P){
     P->next = L.first;
     L.first = P;
 }
 
-void insertLastParent(List_Cage &L, Adr_Cage P){
+void insertLastParent(listCage &L, adrCage P){
     if(L.first == nullptr){
         insertFirstParent(L, P);
     } else {
-        Adr_Cage q = L.first;
+        adrCage q = L.first;
         while (q->next != nullptr){
             q = q->next;
         }
         q->next = P;
     }
 }
-void deleteFirstParent(List_Cage &L, Adr_Cage &P){
+void deleteFirstParent(listCage &L, adrCage &P){
     P = L.first;
     if(P != nullptr){
         L.first = P->next;
         P->next = nullptr;
     }
 }
-void deleteLastParent(List_Cage &L, Adr_Cage &P){
+void deleteLastParent(listCage &L, adrCage &P){
     if(L.first == nullptr || L.first->next == nullptr){
         deleteFirstParent(L, P);
     } else {
-        Adr_Cage q = L.first;
+        adrCage q = L.first;
         while(q->next->next != nullptr){
             q = q->next;
         }
@@ -49,15 +49,15 @@ void deleteLastParent(List_Cage &L, Adr_Cage &P){
         q->next = nullptr;
     }
 }
-void deleteAfterParent(Adr_Cage Prec, Adr_Cage &P){
+void deleteAfterParent(adrCage Prec, adrCage &P){
     P = Prec->next;
     if(P!=nullptr){
         Prec->next = P->next;
         P->next = nullptr;
     }
 }
-bool deleteParent(List_Cage *L, int idCage){
-    Adr_Cage P = findParent(*L, idCage);
+bool deleteParent(listCage *L, int idCage){
+    adrCage P = findParent(*L, idCage);
     if(P == nullptr || P->nextHewan != nullptr){
         return false;
     }
@@ -66,7 +66,7 @@ bool deleteParent(List_Cage *L, int idCage){
     } else if (P->next == nullptr){
         deleteLastParent(*L, P);
     } else {
-        Adr_Cage Prec = L->first;
+        adrCage Prec = L->first;
         while (Prec->next != P){
             Prec = Prec->next;
         }
@@ -74,8 +74,8 @@ bool deleteParent(List_Cage *L, int idCage){
     }
     return true;
 }
-Adr_Cage findParent(List_Cage L, int idCage){
-    Adr_Cage P = L.first;
+adrCage findParent(listCage L, int idCage){
+    adrCage P = L.first;
     while (P != nullptr && P->info.idCage != idCage){
         P = P->next;
     }
@@ -85,12 +85,12 @@ string jenisCage(string jenisHewan){
 
 }
 
-Adr_Cage findAvailCage(List_Cage L, string jenisHewan){
+adrCage findAvailCage(listCage L, string jenisHewan){
     string jenis = petToCage(jenisHewan);
 
-    Adr_Cage P = L.first;
+    adrCage P = L.first;
     while (P != nullptr){
-        if(P->info.jenis == jenis && P->info.kapasitas < P->info.max_kapasitas){
+        if(P->info.jenis == jenis && P->info.kapasitas < P->info.maxKapasitas){
             return P;
         }
         P = P->next;
@@ -98,26 +98,26 @@ Adr_Cage findAvailCage(List_Cage L, string jenisHewan){
     return P;
 }
 
-int sisaTempat(Adr_Cage P){
+int sisaTempat(adrCage P){
     if(P == nullptr){
 
     }
 }
-void printInfoParent(Adr_Cage P){
+void printInfoParent(adrCage P){
     if(P != nullptr){
         cout << "\nID Cage   : " << P->info.idCage << endl;
         cout << "Nama      : " << P->info.nama << endl;
         cout << "Jenis     : " << P->info.jenis << endl;
-        cout << "Kapasitas : " << P->info.kapasitas << "/" << P->info.max_kapasitas << "\n";
+        cout << "Kapasitas : " << P->info.kapasitas << "/" << P->info.maxKapasitas << "\n";
     }
 }
-void printParent(List_Cage L){
+void printParent(listCage L){
     cout << "=== List Cage ===" << endl;
     if(L.first == nullptr){
         cout << "Belum ada cage." << endl;
         return;
     }
-    for(Adr_Cage P = L.first; P != nullptr; P = P->next){
+    for(adrCage P = L.first; P != nullptr; P = P->next){
         printInfoParent(P);
     }
     cout << "\n================ \n\n";
@@ -136,7 +136,7 @@ adrPet addPet(pet X){
 }
 
 //insert child
-void insertPet(Adr_Cage C, adrPet P){
+void insertPet(adrCage C, adrPet P){
     adrPet Q = C->nextHewan;
     if (Q == nullptr){
         C->nextHewan = P;
@@ -150,12 +150,74 @@ void insertPet(Adr_Cage C, adrPet P){
 }
 
 //delete child
-void removePet(Adr_Cage C, int idPet);
+void removePet(adrCage C, int idPet){
+    adrPet P = C->nextHewan;
+    adrPet prec = nullptr;
+
+    while(P != nullptr && P->info.idPet != idPet){
+        prec = P;
+        P = P->next;
+    }
+
+    if(P != nullptr){
+        if(prec == nullptr){
+            C->nextHewan = P->next;
+        }else{
+            prec->next = P->next;
+        }
+        P->next = nullptr;
+        delete P;
+        C->info.kapasitas -= 1;
+    }
+}
+// delete versi skenario xixi
+void lewatHari(listCage &L){
+    int hari = 0;
+    bool adaPet = false;
+
+    for(adrCage C = L.first; C != nullptr; C = C->next){
+        if(C->nextHewan != nullptr){
+            adaPet = true;
+            break;
+        }
+    }
+
+    if(!adaPet){
+        cout << "Tidak ada pet yang sedang dititipkan.\n" << endl;
+        return;
+    }
+
+    while(adaPet){
+        adaPet = false;
+        hari++;
+        cout << "\n--- Hari ke-" << hari << " ---" << endl;
+
+        for(adrCage C = L.first; C != nullptr; C = C->next){
+            adrPet P = C->nextHewan;
+            while(P != nullptr){
+                adrPet nextPet = P->next;
+                P->info.sisaHari -= 1;
+
+                if(P->info.sisaHari <= 0){
+                    cout << "Pet " << P->info.namaPet << " (ID: " << P->info.idPet
+                         << ") selesai dititipkan & keluar dari " << C->info.nama << "." << endl;
+                    removePet(C, P->info.idPet);
+                }else{
+                    cout << "Pet " << P->info.namaPet << " (ID: " << P->info.idPet
+                         << ") - Sisa hari: " << P->info.sisaHari << endl;
+                    adaPet = true;
+                }
+                P = nextPet;
+            }
+        }
+    }
+    cout << "\nSemua pet sudah keluar. Tidak ada pet tersisa.\n" << endl;
+}
 
 //find child
-void findPetByName(List_Cage L, string namaPet){
+bool findPetByName(listCage L, string namaPet){
     bool adaPet = false;
-    for(Adr_Cage C = L.first; C != nullptr; C = C->next){
+    for(adrCage C = L.first; C != nullptr; C = C->next){
         for(adrPet P = C->nextHewan; P != nullptr; P = P->next){
             if(P->info.namaPet == namaPet){
                 printInfoPet(P);
@@ -167,8 +229,9 @@ void findPetByName(List_Cage L, string namaPet){
     if(!adaPet){
         cout << "Pet dengan nama " << namaPet << " tidak ditemukan." << endl;
     }
+    return adaPet;
 }
-adrPet findPetById(Adr_Cage C, int idPet){
+adrPet findPetById(adrCage C, int idPet){
     adrPet Q = C->nextHewan;
     if (Q == nullptr){
         return Q;
@@ -191,10 +254,10 @@ void printInfoPet(adrPet P){
         cout << "Sisa Hari      : " << P->info.sisaHari << " hari" << endl;
     }
 }
-void printPet(List_Cage L){
+void printPet(listCage L){
     cout << "=== List Pet ===\n" << endl;
     bool adaPet = false;
-    for(Adr_Cage C = L.first; C != nullptr; C = C->next){
+    for(adrCage C = L.first; C != nullptr; C = C->next){
         for(adrPet P = C->nextHewan; P != nullptr; P = P->next){
             printInfoPet(P);
             cout << "CAGE           : " << C->info.nama << endl;
@@ -228,7 +291,6 @@ string petToCage(string jenisHewan){
 
 // end func pet (child)
 
-void printAll(List_Cage L);
-int printByPemilik(List_Cage L, string pemilik);
-void lewatHari(List_Cage &L);
-void dealokasiSemua(List_Cage &L);
+void printAll(listCage L);
+int printByPemilik(listCage L, string pemilik);
+void dealokasiSemua(listCage &L);

@@ -23,60 +23,60 @@ struct elmPet{
 };
 
 //parent
-struct infotype_Cage{
+struct cage{
     int idCage;
     string nama;
     int kapasitas;
-    int max_kapasitas;
+    int maxKapasitas;
     string jenis;
 };
 
-typedef struct Elm_Cage *Adr_Cage;
+typedef struct elmCage *adrCage;
 
-struct Elm_Cage{
-    infotype_Cage info;
-    Adr_Cage next;
+struct elmCage{
+    cage info;
+    adrCage next;
     adrPet nextHewan;
 };
 
-struct List_Cage{
-    Adr_Cage first;
+struct listCage{
+    adrCage first;
 };
 
 //function parent
-void createList(List_Cage &L);
-Adr_Cage createParent(infotype_Cage x);
-void insertFirstParent(List_Cage &L, Adr_Cage P);
-void insertLastParent(List_Cage &L, Adr_Cage P);
-void deleteFirstParent(List_Cage &L, Adr_Cage &P);
-void deleteLastParent(List_Cage &L, Adr_Cage &P);
-void deleteAfterParent(Adr_Cage Prec, Adr_Cage &P);
-bool deleteParent(List_Cage *L, int idCage);
-Adr_Cage findParent(List_Cage L, int idCage);
+void createList(listCage &L);
+adrCage createParent(cage x);
+void insertFirstParent(listCage &L, adrCage P);
+void insertLastParent(listCage &L, adrCage P);
+void deleteFirstParent(listCage &L, adrCage &P);
+void deleteLastParent(listCage &L, adrCage &P);
+void deleteAfterParent(adrCage Prec, adrCage &P);
+bool deleteParent(listCage *L, int idCage);
+adrCage findParent(listCage L, int idCage);
 string jenisCage(string jenisHewan);
 
 //findParentByJenis
-Adr_Cage findAvailCage(List_Cage L, string jenis); //nyari ada cage buat pet atau ga
+adrCage findAvailCage(listCage L, string jenis); //nyari ada cage buat pet atau ga
 
-int sisaTempat(Adr_Cage P);
-void printInfoParent(Adr_Cage P);
-void printParent(List_Cage L);
+int sisaTempat(adrCage P);
+void printInfoParent(adrCage P);
+void printParent(listCage L);
 
 //Function PET (Child)
 adrPet addPet(pet X);
-void insertPet(Adr_Cage C, adrPet P);
-void removePet(Adr_Cage C, int idPet);
-adrPet findPet(Adr_Cage C, int idPet);
+void insertPet(adrCage C, adrPet P);
+void removePet(adrCage C, int idPet);
+adrPet findPet(adrCage C, int idPet);
 void printInfoPet(adrPet P);
-void printPet(List_Cage L);
-void findPetByName(List_Cage L, string namaPet);
+void printPet(listCage L);
+bool findPetByName(listCage L, string namaPet);
 string petToCage(string jenisHewan);
 
 // buat beduaaa
-void printAll(List_Cage L);
-int printByPemilik(List_Cage L, string pemilik);
-void lewatHari(List_Cage &L);
-void dealokasiSemua(List_Cage &L);
+void printAll(listCage L);
+int printByPemilik(listCage L, string pemilik);
+void lewatHari(listCage &L);
+void dealokasiSemua(listCage &L);
 
 
 #endif // PETDAYCARE_H_INCLUDED
