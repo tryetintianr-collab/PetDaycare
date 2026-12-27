@@ -30,6 +30,7 @@ void insertLastParent(listCage &L, adrCage P){
         q->next = P;
     }
 }
+
 void deleteFirstParent(listCage &L, adrCage &P){
     P = L.first;
     if(P != nullptr){
@@ -37,6 +38,7 @@ void deleteFirstParent(listCage &L, adrCage &P){
         P->next = nullptr;
     }
 }
+
 void deleteLastParent(listCage &L, adrCage &P){
     if(L.first == nullptr || L.first->next == nullptr){
         deleteFirstParent(L, P);
@@ -49,6 +51,7 @@ void deleteLastParent(listCage &L, adrCage &P){
         q->next = nullptr;
     }
 }
+
 void deleteAfterParent(adrCage Prec, adrCage &P){
     P = Prec->next;
     if(P!=nullptr){
@@ -56,6 +59,7 @@ void deleteAfterParent(adrCage Prec, adrCage &P){
         P->next = nullptr;
     }
 }
+
 bool deleteParent(listCage *L, int idCage){
     adrCage P = findParent(*L, idCage);
     if(P == nullptr || P->nextHewan != nullptr){
@@ -74,15 +78,13 @@ bool deleteParent(listCage *L, int idCage){
     }
     return true;
 }
+
 adrCage findParent(listCage L, int idCage){
     adrCage P = L.first;
     while (P != nullptr && P->info.idCage != idCage){
         P = P->next;
     }
     return P;
-}
-string jenisCage(string jenisHewan){
-
 }
 
 adrCage findAvailCage(listCage L, string jenisHewan){
@@ -100,7 +102,10 @@ adrCage findAvailCage(listCage L, string jenisHewan){
 
 int sisaTempat(adrCage P){
     if(P == nullptr){
-
+        cout << "Tidak ada tempat yang tersedia." << endl;
+        return 0;
+    }else{
+        return P->info.maxKapasitas - P->info.kapasitas;
     }
 }
 void printInfoParent(adrCage P){
@@ -287,10 +292,38 @@ string petToCage(string jenisHewan){
     }else if(jenisHewan == "kura-kura"){
         return "enclosure";
     }
+    return "";
 }
 
 // end func pet (child)
 
-void printAll(listCage L);
-int printByPemilik(listCage L, string pemilik);
-void dealokasiSemua(listCage &L);
+void printAll(listCage L){
+    for(adrCage C = L.first; C!=nullptr; C = C->next){
+        printInfoParent(C);
+        for(adrPet P = C->nextHewan; P !=nullptr; P = P->next){
+            printInfoPet(P);
+        }
+    }
+}
+int printByPemilik(listCage L, string pemilik){
+    int jumlah = 0;
+    for(adrCage C = L.first; C !=nullptr; C = C->next){
+        for(adrPet P = C->nextHewan; P!= nullptr; P = P->next){
+            if(P->info.pemilik == pemilik){
+                printInfoPet(P);
+                jumlah++;
+            }
+        }
+    }
+    return jumlah;
+}
+void dealokasiSemua(listCage &L){
+    while(L.first != nullptr){
+        adrCage C = L.first;
+        while (C->nextHewan != nullptr){
+            removePet(C, C->nextHewan->info.idPet);
+        }
+        deleteFirstParent(L, C);
+        delete C;
+    }
+}

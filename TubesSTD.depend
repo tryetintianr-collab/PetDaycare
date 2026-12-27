@@ -1,12 +1,12 @@
 # depslib dependency file v1.0
-1796796467 source:c:\tubes_std\petdaycare\petdaycare\main.cpp
+1798372430 source:c:\tubes_std\petdaycare\petdaycare\main.cpp
 	<iostream>
 	"PetDayCare.h"
 
-1798039337 c:\tubes_std\petdaycare\petdaycare\petdaycare.h
+1798381387 c:\tubes_std\petdaycare\petdaycare\petdaycare.h
 	<iostream>
 
-1798039366 source:c:\tubes_std\petdaycare\petdaycare\petdaycare.cpp
+1798382736 source:c:\tubes_std\petdaycare\petdaycare\petdaycare.cpp
 	"PetDayCare.h"
 
 1798125294 source:d:\documents\telyu\sem 3\strukdat\tubes std\petdaycare\main.cpp

@@ -53,7 +53,6 @@ void deleteLastParent(listCage &L, adrCage &P);
 void deleteAfterParent(adrCage Prec, adrCage &P);
 bool deleteParent(listCage *L, int idCage);
 adrCage findParent(listCage L, int idCage);
-string jenisCage(string jenisHewan);
 
 //findParentByJenis
 adrCage findAvailCage(listCage L, string jenis); //nyari ada cage buat pet atau ga
@@ -66,7 +65,7 @@ void printParent(listCage L);
 adrPet addPet(pet X);
 void insertPet(adrCage C, adrPet P);
 void removePet(adrCage C, int idPet);
-adrPet findPet(adrCage C, int idPet);
+adrPet findPetById(adrCage C, int idPet);
 void printInfoPet(adrPet P);
 void printPet(listCage L);
 bool findPetByName(listCage L, string namaPet);
