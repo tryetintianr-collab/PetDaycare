@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include "PetDayCare.h"
 
 int main()
@@ -23,7 +24,7 @@ int main()
     insertFirstParent(L, createParent(C2));
     //end of dummy data
 
-    int inputMenu;
+    char inputMenu;
     do{
         cout << "===== Menu ======"  << endl;
         cout << "# Cage #" << endl;
@@ -31,12 +32,19 @@ int main()
         cout << "2. add cage" << endl;
         cout << "3. remove cage" << endl;
         cout << "4. find cage" << endl;
+
         cout << "\n# Pet #\n";
-        cout << "5. show pet" << endl;
+        cout << "5. show all pet" << endl;
         cout << "6. add pet" << endl;
         cout << "7. remove pet" << endl;
-        cout << "8. find pet" << endl;
-        cout << "\nStudi Kasus \n9. simulasi lewat hari" << endl;
+        cout << "8. find pet by PET NAME" << endl;
+        cout << "9. find pet by OWNER" << endl;
+
+        cout << "\n#Else#" << endl;
+        cout << "a. Print All" << endl;
+
+        cout << "\n# Studi Kasus #" << endl;
+        cout << "z. simulasi lewat hari" << endl;
         cout << "0. bye" << endl;
 
         cout << "pilih: ";
@@ -44,22 +52,22 @@ int main()
         cout << "========== \n"  << endl;
 
         switch (inputMenu){
-            case 1:
+            case '1':
                 printParent(L);
             break;
-            case 2:
+            case '2':
                 cout << "add cage." << endl;
             break;
-            case 3:
+            case '3':
                 cout << "remove cage." << endl;
             break;
-            case 4:
+            case '4':
                 cout << "find cage." << endl;
             break;
-            case 5:
+            case '5':
                 printPet(L);
             break;
-            case 6: {
+            case '6': {
                 int menu3;
                 do {
                     menu3 = 0;
@@ -115,7 +123,7 @@ int main()
 
                 break;
             }
-            case 7: {
+            case '7': {
                 string namaPet;
                 cout << "\n--- Remove Pet ---" << endl;
                 cout << "Masukkan nama pet: ";
@@ -155,26 +163,37 @@ int main()
                 cout << "\n------------------\n" << endl;
                 break;
             }
-            case 8: {
+            case '8': {
                 string namaPet;
-                cout << "\n--- Find Pet ---" << endl;
+                cout << "\n--- Find Pet by PET NAME ---" << endl;
                 cout << "Masukkan nama pet: ";
                 cin >> namaPet;
                 cout << "\nHasil pencarian: " << endl;
                 findPetByName(L, namaPet);
-
                 cout << "\n----------------\n" << endl;
             break;
             }
-            case 9:
+            case '9':{
+                string namaOwner;
+                cout << "\n--- Find Pet by OWNER ---" << endl;
+                cout << "Masukkan nama owner/pemilik: ";
+                cin >> namaOwner;
+                cout << "\nHasil pencarian: " << endl;
+                printByPemilik(L, namaOwner);
+                cout << "\n----------------\n" << endl;
+            break;}
+            case 'a':{
+                cout << "\n--- List of All Cage and Pet ---" << endl;
+                printAll(L);
+                cout << "\n--------------------------------\n" << endl;
+            break;}
+            case 'z':
                 lewatHari(L);
             break;
-            case 0:
-                cout << "terima kasih, silahkan datang kembali ^W^" << endl;
-            break;
-            default: cout << "invalid kocak" << endl;
+            case '0': cout << "terima kasih, silahkan datang kembali ^W^" << endl; break;
+            default: cout << "Mohon memasukkan pilihan angka yang tertera o_O\n" << endl;
         }
-    }while(inputMenu != 0);
+    }while(inputMenu != '0');
 
     return 0;
 }

@@ -301,7 +301,24 @@ void printAll(listCage L){
     for(adrCage C = L.first; C!=nullptr; C = C->next){
         printInfoParent(C);
         for(adrPet P = C->nextHewan; P !=nullptr; P = P->next){
-            printInfoPet(P);
+            /* ini ga manggil uhh printInfoCage karena eh karna apa ya eh iya karna anuan apasi namanya biar bisa di'tab' gitu jadi ga nyatu sama yg parent
+               jadi hasilnya kek
+                cage a
+                    pet a
+                    pet b
+                cage b
+                    pet c
+                    pet d
+
+            */
+            if(P != nullptr){
+                cout << "\n   ID Pet         : " << P->info.idPet << endl;
+                cout << "   Nama           : " << P->info.namaPet << endl;
+                cout << "   Umur           : " << P->info.umur << endl;
+                cout << "   Pemilik        : " << P->info.pemilik << endl;
+                cout << "   Jenis Hewan    : " << P->info.jenisHewan << endl;
+                cout << "   Sisa Hari      : " << P->info.sisaHari << " hari" << endl;
+            }
         }
     }
 }
