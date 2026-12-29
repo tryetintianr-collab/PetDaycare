@@ -2,19 +2,28 @@
 <CodeBlocks_layout_file>
 	<FileVersion major="1" minor="0" />
 	<ActiveTarget name="Debug" />
-	<File name="PetDayCare.cpp" open="1" top="0" tabpos="1" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="main.cpp" open="1" top="1" tabpos="3" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="1917" topLine="296" />
+			<Cursor1 position="7211" topLine="82" />
 		</Cursor>
+		<Folding>
+			<Collapse line="87" />
+			<Collapse line="99" />
+			<Collapse line="125" />
+			<Collapse line="165" />
+		</Folding>
 	</File>
 	<File name="PetDayCare.h" open="1" top="0" tabpos="2" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="1048" topLine="9" />
+			<Cursor1 position="1048" topLine="50" />
 		</Cursor>
 	</File>
-	<File name="main.cpp" open="1" top="1" tabpos="3" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
+	<File name="PetDayCare.cpp" open="1" top="0" tabpos="1" split="0" active="1" splitpos="0" zoom_1="0" zoom_2="0">
 		<Cursor>
-			<Cursor1 position="1033" topLine="165" />
+			<Cursor1 position="5902" topLine="168" />
 		</Cursor>
+		<Folding>
+			<Collapse line="178" />
+		</Folding>
 	</File>
 </CodeBlocks_layout_file>

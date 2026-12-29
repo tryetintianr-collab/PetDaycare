@@ -45,21 +45,21 @@ struct listCage{
 
 //function parent
 void createList(listCage &L);
-adrCage createParent(cage x);
-void insertFirstParent(listCage &L, adrCage P);
-void insertLastParent(listCage &L, adrCage P);
-void deleteFirstParent(listCage &L, adrCage &P);
-void deleteLastParent(listCage &L, adrCage &P);
-void deleteAfterParent(adrCage Prec, adrCage &P);
-bool deleteParent(listCage *L, int idCage);
-adrCage findParent(listCage L, int idCage);
+adrCage addCage(cage x);
+void insertFirstCage(listCage &L, adrCage P);
+void insertLastCage(listCage &L, adrCage P);
+void deleteFirstCage(listCage &L, adrCage &P);
+void deleteLastCage(listCage &L, adrCage &P);
+void deleteAfterCage(adrCage Prec, adrCage &P);
+bool deleteCage(listCage *L, int idCage);
+adrCage findCage(listCage L, int idCage);
 
 //findParentByJenis
 adrCage findAvailCage(listCage L, string jenis); //nyari ada cage buat pet atau ga
 
 int sisaTempat(adrCage P);
-void printInfoParent(adrCage P);
-void printParent(listCage L);
+void printInfoCage(adrCage P);
+void printCage(listCage L);
 
 //Function PET (Child)
 adrPet addPet(pet X);

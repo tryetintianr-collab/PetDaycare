@@ -7,7 +7,7 @@ int main()
     listCage L;
     createList(L);
 
-    //dummy data
+    //dummy data cage
     cage C1, C2;
     C1.idCage = 1;
     C1.nama = "Paw Cave";
@@ -20,8 +20,32 @@ int main()
     C2.jenis = "terrarium";
     C2.kapasitas = 0;
     C2.maxKapasitas = 3;
-    insertFirstParent(L, createParent(C1));
-    insertFirstParent(L, createParent(C2));
+    insertFirstCage(L, addCage(C1));
+    insertFirstCage(L, addCage(C2));
+
+    // dummy data pet
+    pet P1, P2, P3;
+    P1.namaPet = "Anndo";
+    P1.umur = 2;
+    P1.pemilik = "Devi";
+    P1.jenisHewan = "anjing";
+    P1.sisaHari = 4;
+
+    P2.namaPet = "Biscuit";
+    P2.umur = 2;
+    P2.pemilik = "Taissa";
+    P2.jenisHewan = "anjing";
+    P2.sisaHari = 2;
+
+    P3.namaPet = "Hannibal";
+    P3.umur = 1;
+    P3.pemilik = "Shauna";
+    P3.jenisHewan = "reptil";
+    P3.sisaHari = 5;
+
+    insertPet(findAvailCage(L, P1.jenisHewan), addPet(P1));
+    insertPet(findAvailCage(L, P2.jenisHewan), addPet(P2));
+    insertPet(findAvailCage(L, P3.jenisHewan), addPet(P3));
     //end of dummy data
 
     char inputMenu;
@@ -53,17 +77,91 @@ int main()
 
         switch (inputMenu){
             case '1':
-                printParent(L);
+                printCage(L);
             break;
-            case '2':
-                cout << "add cage." << endl;
-            break;
-            case '3':
-                cout << "remove cage." << endl;
-            break;
-            case '4':
-                cout << "find cage." << endl;
-            break;
+            case '2':{
+                string jenis;
+                int pilihCage;
+                cage X;
+
+                cout << "\n--- ADD NEW CAGE ---" << endl;
+                cout << "\nPilih jenis cage:" << endl;
+                cout << "1. Kennel (anjing) \n";
+                cout << "2. Cattery (kucing) \n";
+                cout << "3. Aviary (burung) \n";
+                cout << "4. Aquarium (ikan) \n";
+                cout << "5. Terrarium (reptil) \n";
+                cout << "6. Hutch (kelinci) \n";
+                cout << "7. Turtle Enclosure(kura-kura) \n";
+                cout << "pilih (1-7): ";
+                cin >> pilihCage;
+                switch(pilihCage){
+                    case 1: jenis = "kennel"; break;
+                    case 2: jenis = "cattery"; break;
+                    case 3: jenis = "aviary"; break;
+                    case 4: jenis = "aquarium"; break;
+                    case 5: jenis = "terrarium"; break;
+                    case 6: jenis = "hutch"; break;
+                    case 7: jenis = "turtle enclosure"; break;
+                    default: cout << "tolong input nomor yang tertera pada menu.";
+                }
+                cout << "\nMasukkan nama cage: ";
+                cin >> X.nama;
+                cout << "\nMasukkan max kapasitas cage: ";
+                cin >> X.maxKapasitas;
+                X.kapasitas = 0;
+                X.jenis = jenis;
+
+                insertLastCage(L, addCage(X));
+            break;}
+            case '3': {
+                int idHapus;
+                cout << "\n--- Remove Cage ---" << endl;
+                printCage(L); // Menampilkan daftar cage supaya user tahu ID-nya
+
+                cout << "Masukkan ID Cage yang mau dihapus: ";
+                cin >> idHapus;
+
+                adrCage C = findCage(L, idHapus);
+                if (C == nullptr) {
+                    cout << "Cage dengan ID " << idHapus << " tidak ditemukan." << endl;
+                } else if (C->nextHewan != nullptr) {
+                    cout << "Cage tidak bisa dihapus karena masih ada pet di dalamnya." << endl;
+                } else {
+                    char konfirmasi;
+                    printInfoCage(C);
+                    cout << "\nYakin ingin menghapus cage dengan ID " << idHapus << "? (y/n): ";
+                    cin >> konfirmasi;
+
+                    if (konfirmasi == 'y' || konfirmasi == 'Y') {
+                        if (deleteCage(&L, idHapus)) {
+                            cout << "Cage berhasil dihapus." << endl;
+                        } else {
+                            cout << "Gagal menghapus cage." << endl;
+                        }
+                    } else {
+                        cout << "Penghapusan dibatalkan." << endl;
+                    }
+                }
+                cout << "\n------------------\n" << endl;
+                break;
+            }
+            case '4': {
+                int idCari;
+                cout << "\n--- Find Cage ---" << endl;
+                cout << "Masukkan ID Cage: ";
+                cin >> idCari;
+
+                cout << "\nHasil pencarian: " << endl;
+                adrCage C = findCage(L, idCari);
+                if (C != nullptr) {
+                    printInfoCage(C);
+                } else {
+                    cout << "Cage dengan ID " << idCari << " tidak ditemukan." << endl;
+                }
+                cout << "\n----------------\n" << endl;
+                break;
+            }
             case '5':
                 printPet(L);
             break;
@@ -71,9 +169,11 @@ int main()
                 int menu3;
                 do {
                     menu3 = 0;
-                    string jenisHewan, nama, umur, pemilik;
-                    int sisaHari, pilihHewan;
+                    string jenisHewan;
+                    int pilihHewan;
                     pet X;
+
+                    cout << "\n--- ADD NEW PET ---" << endl;
 
                     cout << "Pilih jenis hewan" << endl;
                     cout << "1. anjing \n";
@@ -93,7 +193,7 @@ int main()
                         case 5: jenisHewan = "reptil"; break;
                         case 6: jenisHewan = "kelinci"; break;
                         case 7: jenisHewan = "kura-kura"; break;
-                        default: cout << "tolong input no dari menu";
+                        default: cout << "tolong input nomor yang tertera pada menu.";
                     }
                     adrCage aC = findAvailCage(L, jenisHewan);
 
@@ -108,7 +208,7 @@ int main()
                         cout << "Nama: ";
                         cin >> X.namaPet;
                         cout << "Umur: ";
-                        cin >> X.jenisHewan;
+                        cin >> X.umur;
                         cout << "Pemilik: ";
                         cin >> X.pemilik;
                         cout << "Mau dititipin berapa lama (hari): ";
