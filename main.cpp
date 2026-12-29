@@ -123,7 +123,7 @@ int main()
                 cout << "Masukkan ID Cage yang mau dihapus: ";
                 cin >> idHapus;
 
-                adrCage C = findCage(L, idHapus);
+                adrCage C = findAdrCage(L, idHapus);
                 if (C == nullptr) {
                     cout << "Cage dengan ID " << idHapus << " tidak ditemukan." << endl;
                 } else if (C->nextHewan != nullptr) {
@@ -154,12 +154,9 @@ int main()
                 cin >> idCari;
 
                 cout << "\nHasil pencarian: " << endl;
-                adrCage C = findCage(L, idCari);
-                if (C != nullptr) {
-                    printInfoCage(C);
-                } else {
-                    cout << "Cage dengan ID " << idCari << " tidak ditemukan." << endl;
-                }
+
+                findCage(L, idCari);
+
                 cout << "\n----------------\n" << endl;
                 break;
             }

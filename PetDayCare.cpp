@@ -63,7 +63,7 @@ void deleteAfterCage(adrCage Prec, adrCage &P){
 }
 
 bool deleteCage(listCage *L, int idCage){
-    adrCage P = findCage(*L, idCage);
+    adrCage P = findAdrCage(*L, idCage);
     //kondisi kalo cage ga ketemu / masih ada hewannya
     if(P == nullptr || P->nextHewan != nullptr){
         return false;
@@ -82,12 +82,34 @@ bool deleteCage(listCage *L, int idCage){
     return true;
 }
 
-adrCage findCage(listCage L, int idCage){
+adrCage findAdrCage(listCage L, int idCage){
     adrCage P = L.first;
     while (P != nullptr && P->info.idCage != idCage){
         P = P->next;
     }
     return P;
+}
+
+void findCage(listCage L, int idCage){
+    adrCage C = L.first;
+    while (C != nullptr && C->info.idCage != idCage){
+        C = C->next;
+    }
+    if (C != nullptr) {
+        printInfoCage(C);
+        for(adrPet P = C->nextHewan; P !=nullptr; P = P->next){
+            if(P != nullptr){
+                cout << "\n   ID Pet         : " << P->info.idPet << endl;
+                cout << "   Nama           : " << P->info.namaPet << endl;
+                cout << "   Umur           : " << P->info.umur << endl;
+                cout << "   Pemilik        : " << P->info.pemilik << endl;
+                cout << "   Jenis Hewan    : " << P->info.jenisHewan << endl;
+                cout << "   Sisa Hari      : " << P->info.sisaHari << " hari" << endl;
+            }
+        }
+    } else {
+        cout << "Cage dengan ID " << idCage << " tidak ditemukan." << endl;
+    }
 }
 
 adrCage findAvailCage(listCage L, string jenisHewan){

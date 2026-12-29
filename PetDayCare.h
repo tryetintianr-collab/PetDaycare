@@ -52,7 +52,8 @@ void deleteFirstCage(listCage &L, adrCage &P);
 void deleteLastCage(listCage &L, adrCage &P);
 void deleteAfterCage(adrCage Prec, adrCage &P);
 bool deleteCage(listCage *L, int idCage);
-adrCage findCage(listCage L, int idCage);
+adrCage findAdrCage(listCage L, int idCage);
+void findCage(listCage L, int idCage);
 
 //findParentByJenis
 adrCage findAvailCage(listCage L, string jenis); //nyari ada cage buat pet atau ga
