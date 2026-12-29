@@ -95,7 +95,7 @@ adrCage findAvailCage(listCage L, string jenisHewan){
 
     adrCage P = L.first;
     while (P != nullptr){
-        if(P->info.jenis == jenis && P->info.kapasitas < P->info.maxKapasitas){
+        if(P->info.jenis == jenis && P->info.jumlahPet < P->info.maxKapasitas){
             return P;
         }
         P = P->next;
@@ -108,7 +108,7 @@ int sisaTempat(adrCage P){
         cout << "Tidak ada tempat yang tersedia." << endl;
         return 0;
     }else{
-        return P->info.maxKapasitas - P->info.kapasitas;
+        return P->info.maxKapasitas - P->info.jumlahPet;
     }
 }
 void printInfoCage(adrCage P){
@@ -116,7 +116,7 @@ void printInfoCage(adrCage P){
         cout << "\nID Cage   : " << P->info.idCage << endl;
         cout << "Nama      : " << P->info.nama << endl;
         cout << "Jenis     : " << P->info.jenis << endl;
-        cout << "Kapasitas : " << P->info.kapasitas << "/" << P->info.maxKapasitas << "\n";
+        cout << "jumlah Pet : " << P->info.jumlahPet << "/" << P->info.maxKapasitas << "\n";
     }
 }
 void printCage(listCage L){
@@ -154,7 +154,7 @@ void insertPet(adrCage C, adrPet P){
         }
         Q->next = P;
     }
-    C->info.kapasitas += 1;
+    C->info.jumlahPet += 1;
 }
 
 //delete child
@@ -175,7 +175,7 @@ void removePet(adrCage C, int idPet){
         }
         P->next = nullptr;
         delete P;
-        C->info.kapasitas -= 1;
+        C->info.jumlahPet -= 1;
     }
 }
 // delete versi skenario xixi

@@ -26,7 +26,7 @@ struct elmPet{
 struct cage{
     int idCage;
     string nama;
-    int kapasitas;
+    int jumlahPet;
     int maxKapasitas;
     string jenis;
 };

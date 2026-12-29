@@ -12,13 +12,13 @@ int main()
     C1.idCage = 1;
     C1.nama = "Paw Cave";
     C1.jenis = "kennel";
-    C1.kapasitas = 0;
-    C1.maxKapasitas = 5;
+    C1.jumlahPet = 0;
+    C1.maxKapasitas = 6;
 
     C2.idCage = 2;
     C2.nama = "jurrasic park";
     C2.jenis = "terrarium";
-    C2.kapasitas = 0;
+    C2.jumlahPet = 0;
     C2.maxKapasitas = 3;
     insertFirstCage(L, addCage(C1));
     insertFirstCage(L, addCage(C2));
@@ -109,7 +109,7 @@ int main()
                 cin >> X.nama;
                 cout << "\nMasukkan max kapasitas cage: ";
                 cin >> X.maxKapasitas;
-                X.kapasitas = 0;
+                X.jumlahPet = 0;
                 X.jenis = jenis;
 
                 insertLastCage(L, addCage(X));
