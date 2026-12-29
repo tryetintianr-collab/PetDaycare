@@ -52,7 +52,7 @@ int main()
     do{
         cout << "===== Menu ======"  << endl;
         cout << "# Cage #" << endl;
-        cout << "1. show cage" << endl;
+        cout << "1. show all cage" << endl;
         cout << "2. add cage" << endl;
         cout << "3. remove cage" << endl;
         cout << "4. find cage" << endl;
@@ -223,46 +223,46 @@ int main()
 
                 break;
             }
-            case '7': {
-                string namaPet;
-                cout << "\n--- Remove Pet ---" << endl;
-                cout << "Masukkan nama pet: ";
-                cin >> namaPet;
-                cout << "\nHasil pencarian: " << endl;
+           case '7': {
+    string namaPet;
+    cout << "\n--- Remove Pet ---" << endl;
+    cout << "Masukkan nama pet: ";
+    cin >> namaPet;
+    cout << "\nHasil pencarian: " << endl;
 
-                if(findPetByName(L, namaPet)){
-                    int idHapus;
-                    char konfirmasi;
-                    cout << "\nMasukkan ID Pet yang mau dihapus: ";
-                    cin >> idHapus;
-                    cout << "Yakin ingin menghapus pet dengan ID " << idHapus << "? (y/n): ";
-                    cin >> konfirmasi;
+    if(findPetByName(L, namaPet)){
+        int idHapus;
+        cout << "\nMasukkan ID Pet yang mau dihapus: ";
+        cin >> idHapus;
 
-                    if(konfirmasi == 'y' || konfirmasi == 'Y'){
-                        bool terhapus = false;
-                        for(adrCage C = L.first; C != nullptr; C = C->next){
-                            for(adrPet P = C->nextHewan; P != nullptr; P = P->next){
-                                if(P->info.idPet == idHapus){
-                                    removePet(C, idHapus);
-                                    terhapus = true;
-                                    break;
-                                }
-                            }
-                            if(terhapus) break;
-                        }
-
-                        if(terhapus){
-                            cout << "Pet berhasil dihapus." << endl;
-                        }else{
-                            cout << "ID Pet tidak ditemukan." << endl;
-                        }
-                    }else{
-                        cout << "Penghapusan dibatalkan." << endl;
-                    }
+        // cari dulu: ID dan nama harus cocok
+        adrCage cageKetemu = nullptr;
+        for(adrCage C = L.first; C != nullptr; C = C->next){
+            for(adrPet P = C->nextHewan; P != nullptr; P = P->next){
+                if(P->info.idPet == idHapus && P->info.namaPet == namaPet){
+                    cageKetemu = C;
                 }
-                cout << "\n------------------\n" << endl;
-                break;
             }
+        }
+
+        if(cageKetemu == nullptr){
+            cout << " tidak ada " <<  namaPet << " dengan id " << idHapus << "." << endl;
+        }else{
+            char konfirmasi;
+            cout << "Yakin ingin menghapus " << namaPet << " dengan ID " << idHapus << "? (y/n): ";
+            cin >> konfirmasi;
+
+            if(konfirmasi == 'y' || konfirmasi == 'Y'){
+                removePet(cageKetemu, idHapus);
+                cout << "Pet berhasil dihapus." << endl;
+            }else{
+                cout << "Penghapusan dibatalkan." << endl;
+            }
+        }
+    }
+    cout << "\n------------------\n" << endl;
+    break;
+}
             case '8': {
                 string namaPet;
                 cout << "\n--- Find Pet by PET NAME ---" << endl;
