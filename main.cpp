@@ -105,12 +105,13 @@ int main()
                     case 7: jenis = "turtle enclosure"; break;
                     default: cout << "tolong input nomor yang tertera pada menu.";
                 }
-                cout << "\nMasukkan nama cage: ";
+                cout << "\nMasukkan nama cage (gunakan _ untuk kata yang memiliki lebih dari 1 kata): ";
                 cin >> X.nama;
                 cout << "\nMasukkan max kapasitas cage: ";
                 cin >> X.maxKapasitas;
                 X.jumlahPet = 0;
                 X.jenis = jenis;
+                cout << "Cage berhasil ditambahkan!" << endl;
 
                 insertLastCage(L, addCage(X));
             break;}
@@ -205,7 +206,7 @@ int main()
                         cin >> menu3;
                     }else{
                         cout << "\n\n--- Menu tambah pet ---\n";
-                        cout << "Nama: ";
+                        cout << "Nama (gunakan _ untuk kata yang memiliki lebih dari 1 kata): ";
                         cin >> X.namaPet;
                         cout << "Umur: ";
                         cin >> X.umur;
@@ -216,6 +217,7 @@ int main()
                         X.jenisHewan = jenisHewan;
 
                         insertPet(aC, addPet(X));
+                        cout << "Pet berhasil di tambahkan!";
 
                         cout << "\n";
                     }
