@@ -20,8 +20,8 @@ int main()
     C2.jenis = "terrarium";
     C2.jumlahPet = 0;
     C2.maxKapasitas = 3;
-    insertFirstCage(L, addCage(C1));
-    insertFirstCage(L, addCage(C2));
+    insertLastCage(L, addCage(C1));
+    insertLastCage(L, addCage(C2));
 
     // dummy data pet
     pet P1, P2, P3;
@@ -116,7 +116,7 @@ int main()
                 X.jenis = jenis;
                 cout << "Cage berhasil ditambahkan!" << endl;
 
-                insertFirstCage(L, addCage(X));
+                insertLastCage(L, addCage(X));
             break;}
             case '3': {
                 int idHapus;

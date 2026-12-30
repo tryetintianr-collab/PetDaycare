@@ -47,7 +47,6 @@ struct listCage{
 //function parent
 void createList(listCage &L);
 adrCage addCage(cage x);
-void insertFirstCage(listCage &L, adrCage P);
 void insertLastCage(listCage &L, adrCage P);
 void deleteFirstCage(listCage &L, adrCage &P);
 void deleteLastCage(listCage &L, adrCage &P);
