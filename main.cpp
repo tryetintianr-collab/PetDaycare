@@ -10,13 +10,13 @@ int main()
     //dummy data cage
     cage C1, C2;
     C1.idCage = 1;
-    C1.nama = "Paw Cave";
+    C1.nama = "Paw_Cave";
     C1.jenis = "kennel";
     C1.jumlahPet = 0;
     C1.maxKapasitas = 6;
 
     C2.idCage = 2;
-    C2.nama = "jurrasic park";
+    C2.nama = "jurrasic_park";
     C2.jenis = "terrarium";
     C2.jumlahPet = 0;
     C2.maxKapasitas = 3;
