@@ -11,6 +11,7 @@ struct pet{
     string namaPet;
     int umur;
     string pemilik;
+    string nomorPemilik;
     int sisaHari;
     string jenisHewan;
 };

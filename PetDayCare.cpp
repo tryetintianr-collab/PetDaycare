@@ -103,6 +103,7 @@ void findCage(listCage L, int idCage){
                 cout << "   Nama           : " << P->info.namaPet << endl;
                 cout << "   Umur           : " << P->info.umur << endl;
                 cout << "   Pemilik        : " << P->info.pemilik << endl;
+                cout << "   Nomor Pemilik  : " << P->info.nomorPemilik << endl;
                 cout << "   Jenis Hewan    : " << P->info.jenisHewan << endl;
                 cout << "   Sisa Hari      : " << P->info.sisaHari << " hari" << endl;
             }
@@ -220,7 +221,7 @@ void lewatHari(listCage &L){
     while(adaPet){
         adaPet = false;
         hari++;
-        cout << "\n--- Hari ke-" << hari << " ---" << endl;
+        cout << "\n\n--- Hari ke-" << hari << " ---" << endl;
 
         for(adrCage C = L.first; C != nullptr; C = C->next){
             adrPet P = C->nextHewan;
@@ -229,12 +230,12 @@ void lewatHari(listCage &L){
                 P->info.sisaHari -= 1;
 
                 if(P->info.sisaHari <= 0){
-                    cout << "Pet " << P->info.namaPet << " (ID: " << P->info.idPet
-                         << ") selesai dititipkan & keluar dari " << C->info.nama << "." << endl;
+                    cout << "\nPet " << P->info.namaPet << " (ID: " << P->info.idPet
+                         << ") \nNama Pemilik: " << P->info.pemilik << "\nNomor Pemilik: " << P->info.nomorPemilik << "\nSelesai dititipkan & keluar dari " << C->info.nama << "." << endl;
                     removePet(C, P->info.idPet);
                 }else{
-                    cout << "Pet " << P->info.namaPet << " (ID: " << P->info.idPet
-                         << ") - Sisa hari dititipkan: " << P->info.sisaHari << endl;
+                    cout << "\nPet " << P->info.namaPet << " (ID: " << P->info.idPet
+                         << ") \nNama Pemilik: " << P->info.pemilik << "\nNomor Pemilik: " << P->info.nomorPemilik << "\nSisa hari dititipkan: " << P->info.sisaHari << endl;
                     adaPet = true;
                 }
                 P = nextPet;
@@ -280,6 +281,7 @@ void printInfoPet(adrPet P){
         cout << "Nama           : " << P->info.namaPet << endl;
         cout << "Umur           : " << P->info.umur << endl;
         cout << "Pemilik        : " << P->info.pemilik << endl;
+        cout << "Nomor Pemilik  : " << P->info.nomorPemilik << endl;
         cout << "Jenis Hewan    : " << P->info.jenisHewan << endl;
         cout << "Sisa Hari      : " << P->info.sisaHari << " hari" << endl;
     }
@@ -341,6 +343,7 @@ void printAll(listCage L){
                 cout << "   Nama           : " << P->info.namaPet << endl;
                 cout << "   Umur           : " << P->info.umur << endl;
                 cout << "   Pemilik        : " << P->info.pemilik << endl;
+                cout << "   Nomor Pemilik  : " << P->info.nomorPemilik << endl;
                 cout << "   Jenis Hewan    : " << P->info.jenisHewan << endl;
                 cout << "   Sisa Hari      : " << P->info.sisaHari << " hari" << endl;
             }

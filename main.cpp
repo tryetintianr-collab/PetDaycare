@@ -28,18 +28,21 @@ int main()
     P1.namaPet = "Anndo";
     P1.umur = 2;
     P1.pemilik = "Devi";
+    P1.nomorPemilik = "08123";
     P1.jenisHewan = "anjing";
     P1.sisaHari = 4;
 
     P2.namaPet = "Biscuit";
     P2.umur = 2;
     P2.pemilik = "Taissa";
+    P2.nomorPemilik = "08123";
     P2.jenisHewan = "anjing";
     P2.sisaHari = 2;
 
     P3.namaPet = "Hannibal";
     P3.umur = 1;
     P3.pemilik = "Shauna";
+    P3.nomorPemilik = "08123";
     P3.jenisHewan = "reptil";
     P3.sisaHari = 5;
 
@@ -113,7 +116,7 @@ int main()
                 X.jenis = jenis;
                 cout << "Cage berhasil ditambahkan!" << endl;
 
-                insertLastCage(L, addCage(X));
+                insertFirstCage(L, addCage(X));
             break;}
             case '3': {
                 int idHapus;
@@ -209,6 +212,8 @@ int main()
                         cin >> X.umur;
                         cout << "Pemilik: ";
                         cin >> X.pemilik;
+                        cout << "No Pemilik: ";
+                        cin >> X.nomorPemilik;
                         cout << "Mau dititipin berapa lama (hari): ";
                         cin >> X.sisaHari;
                         X.jenisHewan = jenisHewan;
